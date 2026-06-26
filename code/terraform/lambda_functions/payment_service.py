@@ -1,3 +1,4 @@
+# Payment Service - handles payment authorization with idempotency support
 """
 Payment Service Lambda Function
 Handles payment processing with built-in failure simulation and event publishing
