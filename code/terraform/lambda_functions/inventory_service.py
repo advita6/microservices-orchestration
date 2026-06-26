@@ -12,6 +12,7 @@ from typing import Dict, Any, List
 # Configure logging
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
+logger.info("Inventory Service Lambda initialized")
 
 # Initialize AWS clients
 dynamodb = boto3.resource('dynamodb')
