@@ -1,0 +1,71 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-terraform:
+    name: Validate Terraform
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v2
+        with:
+          terraform_version: 1.5.0
+      - name: Terraform Init
+        run: terraform init -backend=false
+        working-directory: code/terraform
+      - name: Terraform Validate
+        run: terraform validate
+        working-directory: code/terraform
+      - name: Terraform Format Check
+        run: terraform fmt -check -recursive
+        working-directory: code/terraform
+
+  validate-cloudformation:
+    name: Validate CloudFormation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install cfn-lint
+        run: pip install cfn-lint
+      - name: Lint CloudFormation
+        run: cfn-lint code/cloudformation.yaml
+
+  test-cdk-typescript:
+    name: Test CDK TypeScript
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      - name: Install dependencies
+        run: npm ci
+        working-directory: code/cdk-typescript
+      - name: Run tests
+        run: npm test
+        working-directory: code/cdk-typescript
+
+  lint-python:
+    name: Lint Python Lambda Functions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install flake8
+        run: pip install flake8
+      - name: Lint Lambda functions
+        run: flake8 code/terraform/lambda_functions/ --max-line-length 120
