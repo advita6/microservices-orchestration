@@ -34,3 +34,8 @@ Thumbs.db
 *.pem
 *.key
 .env
+
+# Terraform sensitive variables
+terraform.tfvars
+*.tfvars
+!*.tfvars.example
