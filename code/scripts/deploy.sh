@@ -938,4 +938,4 @@ echo "Environment variables saved to: .deployment_env"
 echo "Use 'source .deployment_env' to load these variables"
 echo ""
 echo "To clean up resources, run: ./destroy.sh"
-echo "=============================================="
+echo "=============================================="Scripts are executable (chmod +x required post-checkout)
