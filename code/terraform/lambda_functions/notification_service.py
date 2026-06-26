@@ -1,3 +1,4 @@
+# Notification Service - supports SES email and SNS SMS channels
 """
 Notification Service Lambda Function
 Handles customer communications and system alerts with multi-channel support
