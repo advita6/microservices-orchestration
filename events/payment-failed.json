@@ -1,0 +1,8 @@
+{
+  "orderId": "ORD-20240101-ABCDE",
+  "customerId": "CUST-001",
+  "amount": 79.99,
+  "currency": "USD",
+  "failureCode": "INSUFFICIENT_FUNDS",
+  "failureMessage": "Payment declined due to insufficient funds"
+}

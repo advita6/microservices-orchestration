@@ -1,0 +1,20 @@
+{
+  "customerId": "CUST-001",
+  "items": [
+    {
+      "productId": "PROD-123",
+      "productName": "Wireless Headphones",
+      "quantity": 1,
+      "unitPrice": 79.99
+    }
+  ],
+  "totalAmount": 79.99,
+  "currency": "USD",
+  "shippingAddress": {
+    "street": "123 Main Street",
+    "city": "Seattle",
+    "state": "WA",
+    "zipCode": "98101",
+    "country": "US"
+  }
+}

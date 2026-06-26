@@ -1,0 +1,6 @@
+{
+  "orderId": "ORD-20240101-ABCDE",
+  "customerId": "CUST-001",
+  "reason": "Customer requested cancellation",
+  "cancelledAt": "2024-01-15T14:30:00Z"
+}
