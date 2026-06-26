@@ -1,3 +1,4 @@
+// CloudWatch Dashboard - tracks Lambda errors, Step Functions failures, and EventBridge metrics
 {
     "widgets": [
         {
@@ -225,4 +226,4 @@
             }
         }
     ]
-}
+}# Tracks Lambda errors, Step Functions, EventBridge, and DynamoDB metrics
