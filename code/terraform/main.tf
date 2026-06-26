@@ -78,3 +78,83 @@ resource "aws_cloudwatch_event_rule" "payment_events" {
 # DynamoDB table for order data
 resource "aws_dynamodb_table" "orders" {
   name           = "${local.name_prefix}-orders-${local.name_suffix}"
+  billing_mode   = var.dynamodb_billing_mode
+  
+  # Only set read/write capacity for PROVISIONED billing mode
+  read_capacity  = var.dynamodb_billing_mode == "PROVISIONED" ? var.dynamodb_read_capacity : null
+  write_capacity = var.dynamodb_billing_mode == "PROVISIONED" ? var.dynamodb_write_capacity : null
+
+  hash_key  = "orderId"
+  range_key = "customerId"
+
+  attribute {
+    name = "orderId"
+    type = "S"
+  }
+
+  attribute {
+    name = "customerId"
+    type = "S"
+  }
+
+  # Global Secondary Index for customer-based queries
+  global_secondary_index {
+    name     = "CustomerId-Index"
+    hash_key = "customerId"
+    
+    read_capacity  = var.dynamodb_billing_mode == "PROVISIONED" ? var.dynamodb_read_capacity : null
+    write_capacity = var.dynamodb_billing_mode == "PROVISIONED" ? var.dynamodb_write_capacity : null
+    
+    projection_type = "ALL"
+  }
+
+  # Enable point-in-time recovery
+  point_in_time_recovery {
+    enabled = true
+  }
+
+  # Server-side encryption
+  server_side_encryption {
+    enabled = true
+  }
+
+  tags = merge(local.common_tags, {
+    Name        = "${local.name_prefix}-orders-${local.name_suffix}"
+    Description = "DynamoDB table for storing order data"
+  })
+}
+
+# =============================================================================
+# IAM ROLES AND POLICIES
+# =============================================================================
+
+# Lambda execution role
+resource "aws_iam_role" "lambda_execution_role" {
+  name = "${local.name_prefix}-lambda-role-${local.name_suffix}"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "lambda.amazonaws.com"
+        }
+      }
+    ]
+  })
+
+  tags = merge(local.common_tags, {
+    Name = "${local.name_prefix}-lambda-role-${local.name_suffix}"
+  })
+}
+
+# Lambda execution policy
+resource "aws_iam_role_policy" "lambda_execution_policy" {
+  name = "${local.name_prefix}-lambda-policy-${local.name_suffix}"
+  role = aws_iam_role.lambda_execution_role.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
