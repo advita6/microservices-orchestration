@@ -17,6 +17,7 @@ logger.setLevel(logging.INFO)
 dynamodb = boto3.resource('dynamodb')
 eventbridge = boto3.client('events')
 
+# TODO: Add dead letter queue (DLQ) for failed events
 def lambda_handler(event: Dict[str, Any], context: Any) -> Dict[str, Any]:
     """
     Lambda handler for Order Service
