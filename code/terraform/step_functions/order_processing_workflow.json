@@ -1,5 +1,5 @@
 {
-  "Comment": "Order Processing Workflow with comprehensive error handling and retry logic",
+  "Comment": "Order Processing Workflow with comprehensive error handling and retry logic - with retry and error handling",
   "StartAt": "ProcessPayment",
   "States": {
     "ProcessPayment": {
@@ -24,7 +24,9 @@
       ],
       "Catch": [
         {
-          "ErrorEquals": ["States.ALL"],
+          "ErrorEquals": [
+            "States.ALL"
+          ],
           "Next": "PaymentFailed",
           "ResultPath": "$.error"
         }
@@ -84,7 +86,9 @@
       ],
       "Catch": [
         {
-          "ErrorEquals": ["States.ALL"],
+          "ErrorEquals": [
+            "States.ALL"
+          ],
           "Next": "InventoryFailed",
           "ResultPath": "$.error"
         }
